@@ -94,7 +94,6 @@
 //!
 
 #![no_std]
-#![feature(panic_info_message)]
 
 use ufmt::uWrite;
 use core::panic::PanicInfo;
@@ -121,10 +120,8 @@ pub fn _print_panic<W: uWrite>(w: &mut W, info: &PanicInfo) {
     }
 
     if message_feature {
-        if let Some(message) = info.message() {
-            _ = core::fmt::write(&mut WriteWrapper(w), *message);
-            _ = w.write_str("\r\n");
-        }
+        _ = write!(&mut WriteWrapper(w), "{}", info.message());
+        _ = w.write_str("\r\n");
     }
 
     if !message_feature && !location_feature {
